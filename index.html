@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Pondatii ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: black;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* PAGE SYSTEM */
+.page {
+    display: none;
+    padding: 30px;
+}
+
+.page.active {
+    display: block;
+}
+
+/* PHOTO EFFECT */
+.main-photo {
+    width: 250px;
+    height: 250px;
+    border-radius: 20px;
+    object-fit: cover;
+    margin-top: 20px;
+
+    filter: blur(8px) brightness(0.6);
+    animation: focus 3s forwards, zoom 10s infinite alternate;
+}
+
+@keyframes focus {
+    to { filter: blur(0) brightness(1); }
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    margin-top: 20px;
+    background: crimson;
+    border: none;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* TEXT */
+.reply {
+    color: #ff4d6d;
+}
+
+/* FINAL */
+.final-text {
+    font-size: 40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px pink;}
+    to {text-shadow: 0 0 40px red;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="bgm.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+    <img src="couple.jpg" class="main-photo">
+    <h1>😔 Sorry Dii...</h1>
+    <p id="typing"></p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <img src="couple.jpg" class="main-photo">
+    <h2>💬 Unmai Pesalama...</h2>
+
+    <p>💔 Naa romba mariten...</p>
+    <p class="reply">❤️ Aana unna vida mudiyathu...</p>
+
+    <p>💔 Unna hurt panniten...</p>
+    <p class="reply">🥺 Aana love matum un mela dhaan...</p>
+
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 QUIZ -->
+<div class="page">
+    <h2>😏 Answer pannuna dhaan next</h2>
+
+    <button onclick="call()">❤️ Nee dhaan life</button><br>
+    <button onclick="call()">💖 Always important</button><br>
+    <button onclick="call()">😭 Never leave</button><br>
+    <button onclick="call()">📞 Pick pannuren</button><br>
+    <button onclick="call()">🥺 Love you</button>
+</div>
+
+<!-- FINAL -->
+<div class="page">
+    <img src="couple.jpg" class="main-photo">
+    <img src="bubu.gif" width="150">
+    <h1 class="final-text">Love You Dii Pondatii ❤️</h1>
+    <h2>You Are Mine Forever 💍</h2>
+</div>
+
+<script>
+let pages = document.querySelectorAll(".page");
+let current = 0;
+let bgm = document.getElementById("bgm");
+
+/* TYPING */
+let text = "Sorry dii pondatii... Naa romba hurt panniten... Aana unna vida mudiyathu 😔❤️";
+let i = 0;
+
+function typing(){
+    if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 40);
+    }
+}
+typing();
+
+/* NEXT PAGE */
+function nextPage(){
+    pages[current].classList.remove("active");
+    current++;
+    pages[current].classList.add("active");
+
+    if(current === 1){
+        bgm.volume = 0.3;
+        bgm.play().catch(()=>{});
+    }
+}
+
+/* QUIZ CLICK */
+function call(){
+    alert("Correct 😏\nIppo call pannuren ❤️");
+}
+</script>
+
+</body>
+</html>
