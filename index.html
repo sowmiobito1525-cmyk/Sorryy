@@ -14,7 +14,6 @@ body {
     overflow: hidden;
 }
 
-/* PAGE SYSTEM */
 .page {
     display: none;
     padding: 30px;
@@ -24,14 +23,12 @@ body {
     display: block;
 }
 
-/* PHOTO EFFECT */
 .main-photo {
-    width: 250px;
-    height: 250px;
+    width: 240px;
+    height: 240px;
     border-radius: 20px;
     object-fit: cover;
     margin-top: 20px;
-
     filter: blur(8px) brightness(0.6);
     animation: focus 3s forwards, zoom 10s infinite alternate;
 }
@@ -45,10 +42,9 @@ body {
     to { transform: scale(1.1); }
 }
 
-/* BUTTON */
 button {
     padding: 12px 25px;
-    margin-top: 20px;
+    margin: 10px;
     background: crimson;
     border: none;
     color: white;
@@ -56,12 +52,17 @@ button {
     cursor: pointer;
 }
 
-/* TEXT */
-.reply {
-    color: #ff4d6d;
+.emoji {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 1s ease forwards;
 }
 
-/* FINAL */
+@keyframes floatUp {
+    0% {opacity:1; transform: translateY(0);}
+    100% {opacity:0; transform: translateY(-100px);}
+}
+
 .final-text {
     font-size: 40px;
     animation: glow 2s infinite alternate;
@@ -93,24 +94,39 @@ button {
     <img src="couple.jpg" class="main-photo">
     <h2>💬 Unmai Pesalama...</h2>
 
-    <p>💔 Naa romba mariten...</p>
-    <p class="reply">❤️ Aana unna vida mudiyathu...</p>
+    <p>👉 Nee avala vittu poiru avala vida unaku bettera neraya peru kedaipaga...</p>
+    <p>❤️ Aana enaku nee dhaan venum 😭</p>
 
-    <p>💔 Unna hurt panniten...</p>
-    <p class="reply">🥺 Aana love matum un mela dhaan...</p>
+    <p>👉 Nee ye ava unna evlo hurt pannalum nee avala evlo love panra...</p>
+    <p>❤️ Atha dhaan true love...</p>
+
+    <p>👉 Unaku avala evlo pudichuruku?</p>
+    <p>🥺 En life vida adhigam...</p>
+
+    <p>👉 Yaruku adagi pogatha nee...</p>
+    <p>💔 Sowmi kita dhaan en ego keel vizhundhuduchu...</p>
 
     <button onclick="nextPage()">Next ➡️</button>
 </div>
 
-<!-- PAGE 3 QUIZ -->
+<!-- PAGE 3 QUIZ (YOUR QUESTIONS) -->
 <div class="page">
-    <h2>😏 Answer pannuna dhaan next</h2>
+    <h2>😏 Idhuku answer sollu...</h2>
 
-    <button onclick="call()">❤️ Nee dhaan life</button><br>
-    <button onclick="call()">💖 Always important</button><br>
-    <button onclick="call()">😭 Never leave</button><br>
-    <button onclick="call()">📞 Pick pannuren</button><br>
-    <button onclick="call()">🥺 Love you</button>
+    <p>1. Naa unaku enna?</p>
+    <button onclick="answerClick(event)">❤️ Life</button>
+
+    <p>2. Unaku en mela kovam iruka?</p>
+    <button onclick="answerClick(event)">💔 Konjam...</button>
+
+    <p>3. Enna vittu poguviya?</p>
+    <button onclick="answerClick(event)">😭 Never</button>
+
+    <p>4. Naa unaku mukiyama?</p>
+    <button onclick="answerClick(event)">💖 Always</button>
+
+    <p>5. Naa call panna pick pannuva?</p>
+    <button onclick="answerClick(event)">📞 Pick pannuren</button>
 </div>
 
 <!-- FINAL -->
@@ -126,7 +142,7 @@ let pages = document.querySelectorAll(".page");
 let current = 0;
 let bgm = document.getElementById("bgm");
 
-/* TYPING */
+/* typing */
 let text = "Sorry dii pondatii... Naa romba hurt panniten... Aana unna vida mudiyathu 😔❤️";
 let i = 0;
 
@@ -139,7 +155,7 @@ function typing(){
 }
 typing();
 
-/* NEXT PAGE */
+/* next */
 function nextPage(){
     pages[current].classList.remove("active");
     current++;
@@ -151,9 +167,23 @@ function nextPage(){
     }
 }
 
-/* QUIZ CLICK */
-function call(){
-    alert("Correct 😏\nIppo call pannuren ❤️");
+/* emoji + next */
+function answerClick(e){
+    for(let i=0;i<5;i++){
+        let emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.innerHTML = ["❤️","💖","😍","🥺","💘"][Math.floor(Math.random()*5)];
+
+        emoji.style.left = (e.clientX + Math.random()*50 - 25) + "px";
+        emoji.style.top = (e.clientY + Math.random()*50 - 25) + "px";
+
+        document.body.appendChild(emoji);
+        setTimeout(()=> emoji.remove(),1000);
+    }
+
+    setTimeout(()=>{
+        nextPage();
+    }, 700);
 }
 </script>
 
